@@ -547,8 +547,8 @@ class FloodHubAdapter(FeedAdapter):
             "includeNonQualityVerified": self.include_non_verified,
         }).encode()
         req = urllib.request.Request(
-            f"{self.API}?key={key}", data=body,
-            headers={"Content-Type": "application/json"})
+            self.API, data=body,
+            headers={"Content-Type": "application/json", "x-goog-api-key": key})
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.load(r).get("floodStatuses", [])
